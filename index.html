@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komşu Devletler Yarışması | 5. Sınıf Sosyal Bilgiler</title>
+<meta name="description" content="5. sınıf Sosyal Bilgiler SB.5.2.4 Ülkemize kara sınırı olan komşu devletler hakkında bilgi toplayabilme - animasyonlu harita ve yarışma uygulaması">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🗺️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true"><span>🌍</span><span>⭐</span><span>🧭</span><span>🎈</span><span>🗺️</span><span>✈️</span></div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🗺️</span>
+      <div><h1>Komşu Devletler Yarışması</h1><small>5. Sınıf Sosyal Bilgiler · Evimiz Dünya · SB.5.2.4</small></div>
+    </div>
+    <button class="icon-btn" id="btnHomeTop" hidden>🏠 Ana Menü</button>
+    <button class="icon-btn" id="btnOutcome">🎯 Kazanım Köşesi</button>
+    <button class="icon-btn" id="btnBadges">🏅 Rozetlerim</button>
+    <button class="icon-btn" id="btnSound" aria-pressed="true">🔊 Ses Açık</button>
+  </header>
+
+  <!-- ANA MENÜ -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="pill">🏆 Haritalı Yarışma Macerası</span>
+        <h2>Türkiye'nin <em>8 kara komşusunu</em> keşfet, yarış, şampiyon ol!</h2>
+        <p>Animasyonlu haritada komşu devletlerimizi gez; başkentlerini, yönlerini, sınır kapılarını, dillerini ve para birimlerini öğren. Sonra yarışmalarda bilgini göster!</p>
+      </div>
+      <div class="hero-map" id="heroMap"></div>
+    </div>
+    <div class="mode-grid">
+      <button class="mode-card mc-explore" data-mode="explore"><span class="mc-ico">🧭</span><h3>Keşfet</h3><p>Haritada komşu ülkelere tıkla, bilgi kartlarını incele. "Sınır Turu" ile saat yönünde 8 komşuyu gez.</p><span class="go">Haritayı Aç →</span></button>
+      <button class="mode-card mc-find" data-mode="find"><span class="mc-ico">📍</span><h3>Haritada Bul</h3><p>"Başkenti Sofya olan komşumuzu haritada bul!" Soruyu oku, doğru ülkeye tıkla. Süre ve seri bonusu var!</p><span class="go">Yarışmaya Başla →</span></button>
+      <button class="mode-card mc-quiz" data-mode="quiz"><span class="mc-ico">🎤</span><h3>Büyük Bilgi Yarışması</h3><p>Yarışma şovu atmosferinde çoktan seçmeli sorular. %50 ve Harita İpucu jokerlerini kullan!</p><span class="go">Sahneye Çık →</span></button>
+    </div>
+    <div class="home-foot">
+      <button class="chip" id="btnOutcome2">🎯 Kazanım Köşesi</button>
+      <button class="chip" id="btnBadges2">🏅 Rozetlerim</button>
+      <span class="chip" id="homeBest">⭐ En iyi skor: 0</span>
+    </div>
+  </section>
+
+  <!-- KEŞFET -->
+  <section class="screen" id="screen-explore">
+    <div class="game-head">
+      <h2>🧭 Keşfet: Harita Üzerinde Öğren</h2>
+      <span class="spacer"></span>
+      <button class="btn btn-blue" id="btnTour">🚌 Sınır Turu Başlat</button>
+      <button class="btn btn-yellow" id="btnTourStop" hidden>⏹ Turu Durdur</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-top"><span>Keşif İlerlemesi</span><span id="exploreProgressText">0/8</span></div>
+      <div class="bar"><i id="exploreProgressBar"></i></div>
+    </div>
+    <div class="layout">
+      <div class="map-wrap" id="exploreMap"><div class="tour-banner" id="tourBanner" hidden></div>
+        <div class="map-legend"><span><i style="background:#e63946"></i>Türkiye</span><span>★ Başkent</span><span><i style="background:#ff3b6b"></i>Sınır Kapısı</span><span>🟡 Parlayan çizgi: kara sınırımız</span></div>
+      </div>
+      <aside class="panel" id="infoPanel"></aside>
+    </div>
+  </section>
+
+  <!-- HARİTADA BUL -->
+  <section class="screen" id="screen-find">
+    <div class="game-head">
+      <h2>📍 Haritada Bul Yarışması</h2>
+      <span class="spacer"></span>
+      <div class="scoreboard" id="findScoreboard"></div>
+      <span class="stat" id="findScore">⭐ 0</span>
+      <span class="stat" id="findCombo">🔥 x1</span>
+      <span class="stat" id="findTimer">⏱ 20</span>
+    </div>
+    <div class="question-box">
+      <div class="q-meta"><span id="findQNum">Soru 1/10</span><span id="findTurn"></span></div>
+      <div class="q-text" id="findQText">...</div>
+      <div class="timerbar" id="findTimerBar"><i></i></div>
+      <div id="findFeedback"></div>
+    </div>
+    <div class="map-wrap" id="findMap"></div>
+  </section>
+
+  <!-- BİLGİ YARIŞMASI -->
+  <section class="screen" id="screen-quiz">
+    <div class="game-head">
+      <h2>🎤 Büyük Bilgi Yarışması</h2>
+      <span class="spacer"></span>
+      <div class="scoreboard" id="quizScoreboard"></div>
+      <span class="stat" id="quizScore">⭐ 0</span>
+      <span class="stat" id="quizCombo">🔥 x1</span>
+    </div>
+    <div class="layout">
+      <div class="show-stage">
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="show-title">✨ KOMŞU DEVLETLER BİLGİ ŞOVU ✨</div>
+        <div class="q-meta" style="display:flex;justify-content:space-between;font-weight:900;position:relative;margin-top:8px"><span id="quizQNum">Soru 1/12</span><span id="quizTurn"></span><span id="quizTimerText">⏱ 20</span></div>
+        <div class="show-q" id="quizQText">...</div>
+        <div class="timerbar" id="quizTimerBar"><i></i></div>
+        <div class="options" id="quizOptions"></div>
+        <div class="jokers">
+          <button class="joker" id="jokerFifty">⚖️ %50 Yarı Yarıya</button>
+          <button class="joker" id="jokerMap">🗺️ Harita İpucu</button>
+        </div>
+        <div id="quizFeedback"></div>
+      </div>
+      <div class="show-map"><div class="map-wrap" id="quizMap"></div>
+        <p style="color:#fff;font-weight:700;text-align:center;margin:10px 0 0">🗺️ Harita ipucu kullanınca doğru ülke burada parlar!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FİNAL -->
+  <section class="screen" id="screen-final">
+    <div class="final" id="finalBox"></div>
+  </section>
+
+  <footer class="footer">5. Sınıf Sosyal Bilgiler · SB.5.2.4 Ülkemize kara sınırı olan komşu devletler hakkında bilgi toplayabilme · Harita verisi: Natural Earth (kamu malı), öğretim amaçlıdır.</footer>
+</div>
+
+<div id="modalRoot"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="map-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
